@@ -1,0 +1,11 @@
+services:
+  postgres:
+    build: .
+    container_name: postgres_note_db_new
+    ports:
+      - "3000:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
