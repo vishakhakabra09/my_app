@@ -4,7 +4,6 @@ const pool = require('./db');
 const app = express();
 app.use(express.json());
 
-/* GET API (JOIN) */
 app.get('/users-orders', async (req, res) => {
   try {
     const result = await pool.query(`
@@ -27,5 +26,5 @@ app.get('/users-orders', async (req, res) => {
 });
 
 app.listen(3000, () => {
-  console.log("Server running on port 5000");
+  console.log("Server running on port 3000");
 });
