@@ -1,8 +1,10 @@
-FROM postgres:15
+FROM node:18
 
-ENV POSTGRES_DB=Docker_pg
-ENV POSTGRES_USER=postgres
-ENV POSTGRES_PASSWORD=1234@Vishakha
+WORKDIR /myapp
 
-COPY init.sql /docker-entrypoint-initdb.d/
- 
+COPY package*.json ./
+RUN npm install
+
+COPY . .
+
+CMD ["node", "index.js"]
