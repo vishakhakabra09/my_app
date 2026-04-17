@@ -1,11 +1,12 @@
 services:
   postgres:
-    build: .
-    container_name: postgres_note_db_new
+    image: postgres:15
+    container_name: my_postgres
+    environment:
+      POSTGRES_DB: myapp_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1234@Vishakha
     ports:
-      - "3000:5432"
+      - "5432:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
-
-volumes:
-  postgres_data:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
